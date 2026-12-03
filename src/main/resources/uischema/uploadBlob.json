@@ -87,6 +87,17 @@
                 {
                   "type": "attribute",
                   "value": {
+                    "name": "overwriteBlob",
+                    "displayName": "Overwrite Blob",
+                    "inputType": "booleanOrExpression",
+                    "defaultValue": "false",
+                    "required": "false",
+                    "helpTip": "Overwrite the blob if it already exists. If false, uploading to an existing blob fails."
+                  }
+                },
+                {
+                  "type": "attribute",
+                  "value": {
                     "name": "metadata",
                     "displayName": "Metadata",
                     "inputType": "stringOrExpression",

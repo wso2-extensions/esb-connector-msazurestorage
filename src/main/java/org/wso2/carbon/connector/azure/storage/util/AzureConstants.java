@@ -38,6 +38,7 @@ public class AzureConstants {
     public static final String FILE_PATH = "filePath";
     public static final String BLOB_CONTENT_TYPE = "blobContentType";
     public static final String TEXT_CONTENT = "textContent";
+    public static final String OVERWRITE_BLOB = "overwriteBlob";
     public static final String ENDPOINT_PARAM = "DefaultEndpointsProtocol=http;AccountName=";
     public static final String ACCOUNT_NAME_PARAM = "AccountName=";
     public static final String ACCOUNT_KEY_PARAM = "AccountKey=";

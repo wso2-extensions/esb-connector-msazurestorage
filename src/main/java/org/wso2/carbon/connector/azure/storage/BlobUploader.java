@@ -56,6 +56,7 @@ public class BlobUploader extends AbstractConnector {
         Object textContent = messageContext.getProperty(AzureConstants.TEXT_CONTENT);
         Object contentType = messageContext.getProperty(AzureConstants.BLOB_CONTENT_TYPE);
         Object metadata = messageContext.getProperty(AzureConstants.METADATA);
+        boolean overwriteBlob = isOverwriteEnabled(messageContext.getProperty(AzureConstants.OVERWRITE_BLOB));
 
         if (containerName == null || fileName == null || ((filePath == null) && (textContent == null))) {
             AzureUtil.setErrorPropertiesToMessage(messageContext, Error.MISSING_PARAMETERS, "Mandatory " +
@@ -76,9 +77,9 @@ public class BlobUploader extends AbstractConnector {
                 BlobClient blobClient = containerClient.getBlobClient(fileName.toString());
                 // Set blob content
                 if (filePath != null) {
-                    blobClient.uploadFromFile(filePath.toString());
+                    blobClient.uploadFromFile(filePath.toString(), overwriteBlob);
                 } else {
-                    blobClient.upload(BinaryData.fromString(textContent.toString()));
+                    blobClient.upload(BinaryData.fromString(textContent.toString()), overwriteBlob);
                 }
                 // Set blob content type
                 if (contentType != null) {
@@ -120,6 +121,18 @@ public class BlobUploader extends AbstractConnector {
             handleException(AzureConstants.ERROR_LOG_PREFIX + e.getMessage(), messageContext);
         }
         generateResults(messageContext, status);
+    }
+
+    /**
+     * Returns whether an existing blob should be overwritten. Defaults to false, in which case uploading to an
+     * existing blob fails.
+     *
+     * @param overwriteBlob Value of the overwriteBlob parameter
+     * @return true only if the value is "true", ignoring case and surrounding whitespace
+     */
+    static boolean isOverwriteEnabled(Object overwriteBlob) {
+
+        return overwriteBlob != null && Boolean.parseBoolean(overwriteBlob.toString().trim());
     }
 
     /**

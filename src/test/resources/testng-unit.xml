@@ -21,6 +21,7 @@
     <test name="msazurestorage-Connector-UnitTest" verbose="2">
         <classes>
             <class name="org.wso2.carbon.connector.azure.storage.AzureConfigTest"/>
+            <class name="org.wso2.carbon.connector.azure.storage.BlobUploaderTest"/>
             <class name="org.wso2.carbon.connector.azure.storage.connection.ConnectionConfigurationTest"/>
             <class name="org.wso2.carbon.connector.azure.storage.connection.AzureStorageConnectionHandlerTest"/>
             <class name="org.wso2.carbon.connector.azure.storage.connection.ConnectorUndeployObserverTest"/>
